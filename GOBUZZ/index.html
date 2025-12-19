@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GOBUZZ • Free Festival Trélazé</title>
+
+  <!-- Police proche de la maquette -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link 
+  href="https://fonts.googleapis.com/css2?family=Anton&display=swap"
+  rel="stylesheet"
+  />
+  
+  <!-- Icônes pour les réseaux sociaux -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Barre latérale fixe -->
+  <aside class="sidebar">
+    <div class="sidebar__inner">
+      <div class="sidebar__logo">
+        <img src="Logo\GB.png" alt="Logo GOBUZZ" />
+      </div>
+
+      <div class="sidebar__links">
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="#" aria-label="Spotify"><i class="fab fa-spotify"></i></a>
+        <a href="#" aria-label="Localisation"><i class="fas fa-location-dot"></i></a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Header fixe en haut -->
+  <header class="main-header">
+    <nav class="main-header__inner">
+      <div class="nav-left">
+        <a href="#prog" class="nav-link">PROG.</a>
+        <a href="#shop" class="nav-link">SHOP</a>
+      </div>
+
+      <div class="nav-logo">
+        <img src="Logo\Logo GOBUZZ NO-BG.png" alt="Logo GOBUZZ" />
+      </div>
+
+      <div class="nav-right">
+      <a href="#staff" class="nav-link">STAFF</a>
+      <a href="#faq" class="nav-link">F.A.Q</a>
+      </div>
+      
+      <a href="#billetterie" class="btn-tickets">BILLETTERIE</a>
+    </nav>
+  </header>
+
+  <!-- Contenu principal : split screen Trap / Tech -->
+  <main class="split">
+    <section class="panel panel-left" id="trap">
+      <div class="panel__overlay panel__overlay--dark"></div>
+      <div class="panel__content">
+        <h2 class="panel__title panel__title--left">TRAP DAYS</h2>
+      </div>
+    </section>
+
+    <section class="panel panel-right" id="tech">
+      <div class="panel__overlay panel__overlay--blue"></div>
+      <div class="panel__content">
+        <h2 class="panel__title panel__title--right">TECH NIGHT</h2>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sections d'ancre pour que les liens aient une cible -->
+  
+  <section id="prog" class="dummy-section">
+      
+      <div class="prog-content">
+      <img src="Logo\Logo GOBUZZ FEST'.png" alt="Logo GOBUZZ FEST'" id="logo-prog" />
+      </div>
+      
+      <div class="prog-content">
+      <h2>LE 26/27/28 JUIN 2026</h2>
+      </div>
+      
+      <div class="prog-content"><img src="Photo\PROG NAME.png" alt="Logo GOBUZZ FEST'" class="prog-content" />
+      </div>
+    </section>
+  
+  <section id="infos" class="dummy-section">
+    <div><img src="Photo\Infos.png" alt="Infos" id="infos-image" /></div>
+  </section>
+
+  <section id="billetterie" class="dummy-section">
+    <div class="billetterie-wrapper">
+      <h2 class="billetterie-title">BILLETTERIE</h2>
+
+      <div class="tickets-stack" id="tickets">
+        <img
+          src="Photo\Ticket Trap Days.jpg"
+          alt="Ticket JOUR - Trap Days"
+          class="ticket ticket--bottom"
+        />
+        <img
+          src="Photo\Ticket Tech Night.jpg"
+          alt="Ticket NUIT - Tech Night"
+          class="ticket ticket--top"
+        />
+      </div>
+
+      <a href="#billetterie" class="btn-billetterie">BILLETTERIE</a>
+    </div>
+  </section>
+  
+  <section id="shop" class="dummy-section">
+    <div></div>
+  </section>
+  
+  <section id="staff" class="dummy-section">
+    <div><img src="Photo\Staff.png" alt="Staff" id="staff-image" /></div>
+  </section>
+  
+  <section id="faq" class="dummy-section">
+    <section class="faq">
+      <h1 class="faq-title">F.A.Q</h1>
+  
+      <div class="faq-item">
+        <button class="faq-question">
+          Où se déroule le festival ?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Parc du Vissoir à Trélazé 49800 (12 min d’Angers). Accès Bus et navettes</p>
+        </div>
+      </div>
+  
+      <div class="faq-item">
+        <button class="faq-question">
+          Paiments sur place ?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Oui, lockers sécurisés. Consigne de 1 jeton pour les verres plastiques. Casques et bouchon dispo au stand staff.</p>
+        </div>
+      </div>
+  
+      <div class="faq-item">
+        <button class="faq-question">
+          Y-a-t il une consigne sur les boissons ?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Billetterie en ligne conseillée. CB et cash à échanger contre des jetons pour payer dans toute l’enceinte du festival</p>
+        </div>
+      </div>
+  
+      <div class="faq-item">
+        <button class="faq-question">
+          Accessibilité ?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Accès PMR, plateforme dédiée, équipe d’accueil formée. </p>
+        </div>
+      </div>
+  
+    </section>
+  </section>
+
+  <section id="footer" class="dummy-section">
+    <div>
+      <img src="Logo\Logo GOBUZZ.png" alt="Logo GOBUZZ" id="logo-footer" />
+    </div>
+    
+    <div>
+      <h1>GOBUZZ PROD.</h1>
+      <p>Parc du Vissoir-Trélazé, France</p>
+
+    </div>
+  
+  
+</section>
+  
+  
+  <script src="script.js"></script>
+</body>
+  <script src="tickets.js"></script>
+</html>

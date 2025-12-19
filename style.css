@@ -1,0 +1,870 @@
+:root {
+  --blue: #0053ff;
+  --blue-dark: #0031a3;
+  --sidebar-width: 90px;
+  --header-height: 125px;
+  --bg-dark: #02030a;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-dark);
+  color: #fff;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+
+.sidebar {
+  position: fixed;
+  padding-left: 30px;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-width);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.sidebar__inner {
+  width: 100px;
+  height: 85vh;
+  margin-inline: 25PX;
+  border-radius: 24px;
+  background: var(--blue);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px 0;
+  box-shadow: 0 18px 45px rgba(0, 41, 145, 0.7);
+}
+
+.sidebar__logo img {
+  width: 70px;
+  height: auto;
+  display: block;
+}
+
+.sidebar__links {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  font-size: 25px;
+}
+
+.sidebar__links a {
+  color: #fff;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.sidebar__links a:hover {
+  background: rgba(0, 0, 0, 0.178);
+  transform: translateY(-2px);
+}
+
+
+
+.main-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 900;
+}
+
+.main-header__inner {
+  position: relative;
+  width: 100%;
+  max-width: 1320px;
+  padding-inline: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 80px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.nav-left,
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.nav-logo img {
+  height: 300px;
+  filter: drop-shadow(0 0 18px rgba(0, 0, 0, 0.95));
+}
+
+.nav-link {
+  color: #f5f5f5;
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.7);
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background: #fff;
+  transition: width 0.2s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.btn-tickets {
+  position: absolute;
+  right: 40px;
+  padding: 14px 40px;
+  border-radius: 999px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  border: none;
+  box-shadow: 0 12px 28px rgba(0, 53, 187, 0.8);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn-tickets:hover {
+  transform: translateY(-2px);
+  background: #2f72ff;
+  box-shadow: 0 16px 40px rgba(0, 53, 187, 0.9);
+}
+
+
+
+.main-header.scrolled {
+  backdrop-filter: blur(14px);
+}
+
+
+
+.split {
+  display: flex;
+  min-height: 100vh;
+  margin-left: var(--sidebar-width);
+}
+
+.panel {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: flex 0.4s ease;
+}
+
+
+
+.panel-left {
+  background-image: url("Photo/Rap black.png");
+  background-size: cover;
+  background-position: center;
+  filter: grayscale(100%);
+}
+
+.panel-right {
+  background-image: url("Photo/Tech black.png");
+  background-size: cover;
+  background-position: center;
+}
+
+.panel__overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.panel__overlay--dark {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.9));
+}
+
+.panel__overlay--blue {
+  background: linear-gradient(180deg, rgba(0, 20, 60, 0.4), rgba(0, 13, 49, 0.9)),
+    radial-gradient(circle at 20% 10%, rgba(0, 83, 255, 0.8), transparent 55%);
+  mix-blend-mode: multiply;
+}
+
+.panel__content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  width: 100%;
+}
+
+.panel__title {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%) rotate(90deg);
+  transform-origin: center;
+  font-size: 68px;
+  font-family: "Anton", sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #00000000;
+  -webkit-text-stroke: 0.5px #ffffff;
+  text-shadow: 0 0 18px rgba(0, 0, 0, 0.9);
+  white-space: nowrap;
+}
+
+.panel__title--left {
+  right: -82px;
+}
+
+.panel__title--right {
+  left: -70px;
+}
+
+
+.panel:hover {
+  flex: 1.2;
+}
+
+.split:hover .panel:not(:hover) {
+  flex: 0.8;
+}
+
+
+
+.dummy-section {
+  margin-left: var(--sidebar-width);
+  padding: 120px 80px;
+  background: #050615;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  font-size: 26px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+.dummy-section:nth-of-type(even) {
+  background: #02030a;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1024px) {
+  :root {
+    --sidebar-width: 64px;
+    --header-height: 72px;
+  }
+
+  .main-header__inner {
+    padding-inline: 96px 132px;
+    gap: 40px;
+  }
+
+  .panel__title {
+    font-size: 46px;
+  }
+
+  .panel__title--left {
+    right: -64px;
+  }
+
+  .panel__title--right {
+    left: -56px;
+  }
+
+  #billetterie {
+    padding: 120px 48px 160px;
+  }
+
+  .billetterie-title {
+    font-size: 96px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    display: none;
+  }
+
+  .split {
+    margin-left: 0;
+  }
+
+  .dummy-section {
+    margin-left: 0;
+    padding: 100px 32px;
+    font-size: 18px;
+  }
+
+  .main-header__inner {
+    padding-inline: 80px 120px;
+    gap: 28px;
+  }
+
+  .nav-left,
+  .nav-right {
+    gap: 18px;
+  }
+
+  .panel__title {
+    font-size: 38px;
+  }
+
+  #billetterie {
+    padding: 110px 32px 140px;
+  }
+
+  .billetterie-title {
+    font-size: 72px;
+    letter-spacing: 0.06em;
+  }
+
+  .tickets-stack {
+    margin-top: -28px;
+  }
+}
+
+@media (max-width: 560px) {
+  .main-header__inner {
+    padding-inline: 24px 120px;
+    font-size: 11px;
+    gap: 12px;
+  }
+
+  .nav-left,
+  .nav-right {
+    gap: 12px;
+  }
+
+  .nav-logo img {
+    height: 56px;
+  }
+
+  .btn-tickets {
+    right: 16px;
+    padding: 10px 26px;
+    font-size: 11px;
+  }
+
+  .panel__title {
+    font-size: 32px;
+  }
+
+  #billetterie {
+    padding: 100px 24px 120px;
+  }
+
+  .billetterie-title {
+    font-size: 56px;
+  }
+
+  .tickets-stack {
+    margin-top: -20px;
+  }
+
+  .btn-billetterie {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
+
+h1 {
+  font-family: "Anton", sans-serif;
+  font-weight: 500
+}
+
+h2 {
+  font-family: "Anton", sans-serif;
+  font-weight: 400
+}
+
+p {
+  font-family: "Anton", sans-serif;
+  font-weight: 10px;
+  font-size: 15px;
+}
+
+
+#prog {
+  background-image: url("Photo/BG.png");
+  background-size: cover;
+  background-position: center;
+  width: 100%;
+  height: 870px;
+  text-align: center;
+}
+
+#logo-prog {
+  width: 30%;
+  height: 20%;
+}
+
+#infos {
+  background-image: url("Photo/BG.png");
+  background-size: cover;
+  background-position: center;
+  width: 100%;
+  height: 870px;
+  text-align: center; 
+}
+
+#infos-image {
+  width: 90%;
+  height: 80%;
+  margin-left: 5%;
+}
+
+#staff {
+  background-image: url("Photo/BG.png");
+  background-size: cover;
+  background-position: center;
+  width: 100%;
+  height: 870px;
+  text-align: center; 
+}
+
+#staff-image {
+  width: 60%;
+  height: 60%;
+
+}
+
+#shop {
+  background-image: url("Photo/BG.png");
+  background-size: cover;
+  background-position: center;
+  width: 100%;
+  height: 870px;
+  text-align: center; 
+}
+
+#billetterie {
+  background-image: url("Photo/BG.png");
+  background-size: cover;
+  background-position: center;
+  width: 100%;
+  min-height: 870px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 140px 80px 180px;
+  text-align: center;
+  position: relative;
+}
+
+.billetterie-wrapper {
+  max-width: 1200px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  position: relative;
+}
+
+.billetterie-title {
+  margin: 0;
+  font-family: "Anton", sans-serif;
+  font-size: 200px;
+  letter-spacing: 0.08em;
+  color: #00000000;
+  -webkit-text-stroke: 2px #ffffff;
+  text-shadow: 0 0 18px rgba(0, 0, 0, 0.9);
+  line-height: 0.95;
+  position: relative;
+  z-index: 1;
+}
+
+/* Reset et styles de base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Section principale */
+.tickets-section {
+  padding: 80px 16px;
+  background: #05050500;
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Conteneur centré */
+.tickets-container {
+  max-width: 960px;
+  width: 100%;
+  text-align: center;
+  margin: 0 auto;
+}
+
+/* Titres */
+.tickets-title {
+  font-family: "Poppins", system-ui, -apple-system, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 18px;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.tickets-subtitle {
+  font-family: "Poppins", system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  opacity: 0.8;
+  margin-bottom: 60px;
+}
+
+/* Wrapper principal des tickets - conteneur relatif pour positionner les tickets en absolute */
+.tickets-stack {
+  position: relative;
+  width: min(720px, 100%);
+  margin: 0 auto;
+  aspect-ratio: 16 / 5; /* Ratio horizontal pour les tickets */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer; /* Bonus: pointeur souris */
+  padding: 20px; /* Espace pour l'animation */
+  margin-top: -36px; /* chevauche légèrement le titre */
+  z-index: 2;
+}
+
+/* Style commun des tickets */
+.ticket {
+  position: absolute; /* Les deux tickets en absolute pour superposition */
+  max-width: 100%;
+  max-height: 100%;
+  height: auto;
+  width: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); /* Ombre de base pour la profondeur */
+  transition:
+    transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), /* Transition douce et élégante */
+    box-shadow 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+    filter 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: transform, box-shadow, filter; /* Optimisation pour les animations */
+  user-select: none; /* Empêche la sélection de l'image */
+}
+
+/* Overlay bleu subtil au hover */
+.tickets-stack:hover .ticket--top,
+.tickets-stack.is-open .ticket--top,
+.tickets-stack:hover .ticket--bottom,
+.tickets-stack.is-open .ticket--bottom {
+  filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.4)) drop-shadow(0 0 15px rgba(59, 130, 246, 0.2));
+}
+
+/* Position par défaut : tickets superposés avec léger décalage */
+.ticket--bottom {
+  /* Ticket du dessous : légèrement décalé vers le bas et la gauche */
+  transform: translate(-8px, 12px) rotate(1deg);
+  z-index: 1; /* En dessous */
+  opacity: 0.95; /* Légèrement transparent pour suggérer qu'il y en a un autre au-dessus */
+}
+
+.ticket--top {
+  /* Ticket du dessus : légèrement décalé vers le haut et la droite */
+  transform: translate(12px, -10px) rotate(-2deg);
+  z-index: 2; /* Au-dessus */
+}
+
+/* HOVER / ÉTAT ACTIF : le ticket du dessus se penche vers le haut
+   et en diagonale VERS LA DROITE (sens initial), mais plus haut
+   pour bien dévoiler le deuxième ticket */
+.tickets-stack:hover .ticket--top,
+.tickets-stack.is-open .ticket--top {
+  /* Le ticket monte fort vers la DROITE et se penche,
+     ce qui révèle clairement le ticket du dessous */
+  transform: translate(85px, -135px) rotate(-12deg) scale(1.07);
+  /* Augmentation de l'ombre pendant le hover (bonus) */
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+}
+
+/* Le ticket du dessous reçoit maintenant une VRAIE animation
+   dans l'AUTRE SENS (gauche / bas) pour créer un effet éventail */
+.tickets-stack:hover .ticket--bottom,
+.tickets-stack.is-open .ticket--bottom {
+  opacity: 1; /* Opacité complète */
+  /* Même intensité que le ticket du dessus,
+     mais inversée : il part vers la GAUCHE et vers le BAS */
+  transform: translate(-85px, 135px) rotate(12deg) scale(1.07);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+}
+
+/* Indication pour l'interaction */
+.tickets-hint {
+  margin-top: 40px;
+  font-size: 13px;
+  opacity: 0.6;
+  font-family: "Poppins", system-ui, -apple-system, sans-serif;
+  transition: opacity 0.3s ease;
+}
+
+.tickets-stack:hover ~ .tickets-hint,
+.tickets-stack.is-open ~ .tickets-hint {
+  opacity: 0.3; /* L'indication devient plus discrète quand on interagit */
+}
+
+/* ==== RESPONSIVE ==== */
+
+@media (max-width: 768px) {
+  .tickets-section {
+    padding: 60px 16px;
+    min-height: auto;
+  }
+
+  .tickets-stack {
+    width: 100%;
+    aspect-ratio: 16 / 7; /* Ratio un peu plus haut sur mobile */
+    padding: 15px;
+  }
+
+  .tickets-subtitle {
+    font-size: 13px;
+    margin-bottom: 40px;
+  }
+
+  /* Réduction de l'écartement sur mobile pour rester dans l'écran */
+  .tickets-stack:hover .ticket--top,
+  .tickets-stack.is-open .ticket--top {
+    /* Même direction qu’en desktop, mais un peu moins extrême */
+    transform: translate(60px, -100px) rotate(-10deg) scale(1.06);
+  }
+
+  .tickets-stack:hover .ticket--bottom,
+  .tickets-stack.is-open .ticket--bottom {
+    /* Animation opposée, un peu adoucie pour les petits écrans */
+    transform: translate(-60px, 100px) rotate(10deg) scale(1.05);
+  }
+
+  .tickets-hint {
+    font-size: 12px;
+    margin-top: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tickets-stack {
+    aspect-ratio: 16 / 8;
+    padding: 10px;
+  }
+
+  /* Encore plus réduit sur très petits écrans */
+  .tickets-stack:hover .ticket--top,
+  .tickets-stack.is-open .ticket--top {
+    transform: translate(30px, -60px) rotate(-10deg) scale(1.02);
+  }
+}
+
+.btn-billetterie {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 48px;
+  border-radius: 999px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  border: none;
+  box-shadow: 0 12px 28px rgba(0, 53, 187, 0.8);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  margin-top: 6px;
+}
+
+.btn-billetterie:hover {
+  transform: translateY(-2px);
+  background: #2f72ff;
+  box-shadow: 0 16px 40px #0035bbe6;
+}
+
+
+#faq {
+  background-image: url("Photo/BG.png");
+  background-size: cover;
+  background-position: center;
+  width: 100%;
+  height: 870px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 24px;
+}
+
+/* On neutralise le style "titre de section" hérité de .dummy-section pour la FAQ */
+#faq.dummy-section {
+  font-size: 16px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* Conteneur FAQ centré dans la section */
+.faq {
+  width: 100%;
+  max-width: 1000px;
+  background: rgba(0, 0, 0, 0.9);
+  border-radius: 18px;
+  padding: 28px 24px 18px;
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(60, 141, 254, 0.2);
+  backdrop-filter: blur(18px);
+  color: #e5e7eb;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Titre */
+.faq-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 18px;
+  color: #f9fafb;
+  text-align: center;
+}
+
+/* Élément de FAQ (question + réponse) */
+.faq-item {
+  border-radius: 12px;
+  border: 1px solid #2f72ff;
+  background: rgba(15, 23, 42, 0.85);
+  margin-bottom: 10px;
+  overflow: hidden;
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.15s ease;
+}
+
+.faq-item:hover {
+  border-color: #2f72ff;
+  transform: translateY(-1px);
+}
+
+/* Bouton question */
+.faq-question {
+  width: 100%;
+  padding: 14px 16px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+/* Icône + / - avec rotation */
+.faq-icon {
+  margin-left: 12px;
+  font-size: 18px;
+  color: #38bdf8;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+/* Conteneur réponse (animation ouverture/fermeture) */
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 16px;
+  transition: max-height 0.35s ease, padding-bottom 0.25s ease;
+}
+
+.faq-answer p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #e5e7eb;
+  padding-top: 4px;
+  padding-bottom: 12px;
+}
+
+/* État ouvert */
+.faq-item.active {
+  border-color: #2f72ff;
+  background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.12), rgba(15, 23, 42, 0.9));
+}
+
+.faq-item.active .faq-icon {
+  transform: rotate(45deg);
+  color: #a5b4fc;
+}
+
+/* Réponse visible (on donne une grande max-height pour laisser la transition) */
+.faq-item.active .faq-answer {
+  max-height: 200px; /* suffisant pour la plupart des réponses */
+  padding-bottom: 10px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .faq {
+    padding: 20px 16px 12px;
+  }
+
+  .faq-title {
+    font-size: 22px;
+  }
+
+  .faq-question {
+    font-size: 15px;
+  }
+
+  .faq-answer p {
+    font-size: 13px;
+  }
+}
+
+#footer {
+  background-image: url("Photo/BG.png");
+  background-size: cover;
+  background-position: center;
+  width: 100%;
+  height: 600px;
+  text-align: center;
+}
+
+#logo-footer {
+  width: 80%;
+ height: 60%;
+ padding-right: 5%;
+}
